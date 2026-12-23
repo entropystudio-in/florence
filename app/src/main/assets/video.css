@@ -1,0 +1,4 @@
+#mine{position:absolute;right:82px;top:48px;height:52px;padding:0 18px;border-radius:26px}
+#vid{position:fixed;inset:0;z-index:6;background:#05071a;display:none;flex-direction:column}#vid.on{display:flex}
+#vc{flex:1;min-height:0;width:100%}#vmsg{position:absolute;top:40%;width:100%;text-align:center}
+#vbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:14px;border-radius:28px 28px 0 0}#vbar button{padding:12px 16px;border-radius:18px;background:#ffffff18}#vbar input{width:100%;max-width:420px}

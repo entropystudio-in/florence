@@ -83,7 +83,7 @@ let last=0,n=0,since=0;
 function loop(now){const dt=min(.05,(now-last)/1000);last=now;T+=dt;n++;
 if(cur){draw(big,cur,+$('#size').value,pal,T*$('#speed').value,true);
 since=on('auto')?since+dt:0;if(since>30){since=0;cur=names[(names.indexOf(cur)+1)%names.length];$('#name').textContent=cur}
-if(!drag){vy+=((stops()[det]-sy)*260-vy*24)*dt;sy+=vy*dt}sh.style.transform=`translateY(${sy}px)`}
+if(!drag){vy+=((stops()[det]-sy)*110-vy*19)*dt;sy+=vy*dt}sh.style.transform=`translateY(${sy}px)`}
 else document.querySelectorAll('.page:not(.off) .card').forEach((c,i)=>{if((i+n)%3)return;const r=c.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)draw(c.firstChild,c.dataset.n,9,pal,T)});
 requestAnimationFrame(loop)}
 $('#grid').innerHTML='<div class="card skel"></div>'.repeat(6);

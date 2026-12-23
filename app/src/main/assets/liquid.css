@@ -1,0 +1,3 @@
+#ptr{color:transparent}
+#liq{position:fixed;left:0;top:0;width:100%;height:220px;z-index:2;pointer-events:none;filter:drop-shadow(0 8px 18px #7cf5e088)}
+#fab.spin{color:transparent}#fab.spin:after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;border:3px solid #0b0b2a33;border-top-color:#0b0b2a;animation:rot .6s linear infinite}@keyframes rot{to{transform:rotate(1turn)}}

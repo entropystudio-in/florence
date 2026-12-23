@@ -1,0 +1,7 @@
+*,*:before,*:after{corner-shape:squircle}
+.ink,#fab.spin:after{corner-shape:round}
+input[type=range],input[type=range]::-webkit-slider-thumb{corner-shape:squircle}
+.card{border-radius:44px}.card b,#grid .card:first-child b{border-radius:22px}
+#sheet{border-radius:52px 52px 0 0}#set,#nav{border-radius:44px}#vbar{border-radius:44px 44px 0 0}
+#ind,.head,#sheet label{border-radius:30px}.clay,#fab,#aa,#mine,#heart,#filters button{border-radius:50%/50%}
+.clay,#mine,#filters button{border-radius:30px}.sw{border-radius:16px}.sw i,.chip{border-radius:50%}

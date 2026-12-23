@@ -20,6 +20,7 @@ public class MainActivity extends Activity {
     web = new WebView(this);
     web.getSettings().setJavaScriptEnabled(true);
     web.getSettings().setDomStorageEnabled(true);
+    web.getSettings().setMediaPlaybackRequiresUserGesture(false);
     web.setOverScrollMode(View.OVER_SCROLL_NEVER);
     web.setBackgroundColor(0xFF070A1F);
     web.setWebChromeClient(new WebChromeClient() {
