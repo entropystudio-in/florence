@@ -2,7 +2,7 @@ document.body.insertAdjacentHTML('afterbegin','<canvas id="bg"></canvas>');
 $('#view canvas').insertAdjacentHTML('afterend','<canvas id="glow" width="160" height="100"></canvas>');
 $('#home').insertAdjacentHTML('beforeend','<button id="aa" class="glass">Import font</button>');
 document.body.insertAdjacentHTML('beforeend','<div id="set" class="glass"><h2 id="fname">Interface font</h2><button class="clay" id="choose">Choose a .ttf or .otf file</button><button id="reset">Use the default font</button><button id="done">Done</button><input id="file" type="file" hidden></div>');
-const hr=new Date().getHours();$('#head p').textContent=(hr<5?'Late night.':hr<12?'Good morning.':hr<17?'Good afternoon.':'Good evening.')+' Stay a while. Version 2.2';
+const hr=new Date().getHours();$('#head p').textContent=(hr<5?'Late night.':hr<12?'Good morning.':hr<17?'Good afternoon.':'Good evening.')+' Stay a while. Version 2.7';
 /* custom font, kept in IndexedDB; animation glyphs stay monospace */
 const db=new Promise((ok,no)=>{const r=indexedDB.open('florence',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const store=async(m,f)=>f((await db).transaction('f',m).objectStore('f'));

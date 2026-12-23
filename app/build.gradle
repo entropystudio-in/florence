@@ -2,5 +2,5 @@ plugins { id 'com.android.application' }
 android {
   namespace 'app.florence'
   compileSdk 34
-  defaultConfig { applicationId 'app.florence'; minSdk 26; targetSdk 34; versionCode 13; versionName '2.2' }
+  defaultConfig { applicationId 'app.florence'; minSdk 26; targetSdk 34; versionCode 18; versionName '2.7' }
 }
