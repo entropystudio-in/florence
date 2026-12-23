@@ -2,5 +2,6 @@ plugins { id 'com.android.application' }
 android {
   namespace 'app.florence'
   compileSdk 34
-  defaultConfig { applicationId 'app.florence'; minSdk 26; targetSdk 34; versionCode 18; versionName '2.7' }
+  defaultConfig { applicationId 'app.florence'; minSdk 26; targetSdk 34; versionCode 19; versionName '2.8' }
+  signingConfigs { debug { storeFile file('florence.p12'); storePassword 'florence'; keyAlias 'florence'; keyPassword 'florence'; storeType 'pkcs12' } }
 }
