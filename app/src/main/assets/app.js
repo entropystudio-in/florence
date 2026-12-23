@@ -33,7 +33,7 @@ const S={
 "Mountain flight":(x,y,t)=>{for(let i=0;i<7;i++){const z=1-fr(t*.12+i/7),d=.15+z*z*2,w=(x-.5*A)*d,e=.5+(.28-fbm(w*3,floor(t*.12+i/7)*5.3+i*9)*.55)/d*.6;if(y>e&&y<e+.035/d+.02){C=i*.17;return min(1,1.15-z*.75)}}C=1.3;return h(floor(x*50),floor(y*50))>.985?.5:0},
 "Double helix":(x,y,t)=>{const p=y*12+t*1.5,c=x-.5*A;let v=0;for(let i=0;i<2;i++){const q=p+i*3.14,d=abs(c-sin(q)*.2),z=(cos(q)+1)/2,w=d<.015+z*.025?.3+z*.7:0;if(w>v){v=w;C=i*.8+.1}}if(!v&&abs(c)<abs(sin(p))*.2&&fr(y*22)<.3){v=.25;C=.5}return v}
 };
-let A=1,tx=0,ty=0;const names=Object.keys(S),P=[[170,310],[10,55],[190,250],[90,170],[280,360]],atl=[];
+let A=1,tx=0,ty=0;const names=Object.keys(S),P=[[160,340],[-40,80],[130,290],[40,200],[0,360]],atl=[];
 const G=" .·:-=+*%#@";
 function atlas(p){if(atl[p])return atl[p];const c=document.createElement('canvas');c.width=32*G.length;c.height=32*24;const x=c.getContext('2d');x.font="bold 28px monospace";x.textAlign="center";x.textBaseline="middle";
 for(let j=0;j<24;j++){x.fillStyle=`hsl(${P[p][0]+(P[p][1]-P[p][0])*j/23},100%,${58+(j%8)*3}%)`;for(let i=0;i<G.length;i++)x.fillText(G[i],i*32+16,j*32+16)}return atl[p]=c}
@@ -84,7 +84,7 @@ function loop(now){const dt=min(.05,(now-last)/1000);last=now;T+=dt;n++;
 if(cur){draw(big,cur,+$('#size').value,pal,T*$('#speed').value,true);
 since=on('auto')?since+dt:0;if(since>30){since=0;cur=names[(names.indexOf(cur)+1)%names.length];$('#name').textContent=cur}
 if(!drag){vy+=((stops()[det]-sy)*110-vy*19)*dt;sy+=vy*dt}sh.style.transform=`translateY(${sy}px)`}
-else{let q=0;document.querySelectorAll('.page:not(.off) .card:not(.skel)').forEach(c=>{const cv=c.firstChild,key=pal+'_'+cv.clientWidth+'_'+seed;if(q>1||!cv.clientWidth||cv.dataset.k==key)return;q++;cv.dataset.k=key;draw(cv,c.dataset.n,9,pal,3.5)})};
+else if(n%5==0){let q=0;document.querySelectorAll('.page:not(.off) .card:not(.skel)').forEach(c=>{const cv=c.firstChild,key=pal+'_'+cv.clientWidth+'_'+seed;if(q>1||!cv.clientWidth||cv.dataset.k==key)return;q++;cv.dataset.k=key;draw(cv,c.dataset.n,9,pal,3.5)})};
 requestAnimationFrame(loop)}
 $('#grid').innerHTML='<div class="card skel"></div>'.repeat(6);
 setTimeout(()=>fill($('#grid'),names),900);deal();requestAnimationFrame(loop);

@@ -1,0 +1,16 @@
+.blob,#bg,body:after{display:none}
+body{background:radial-gradient(at 15% 0,#2a1f66,#0000 55%),radial-gradient(at 100% 100%,#063f46,#0000 55%),#070a1f}
+*{box-shadow:none!important}
+.card{animation-duration:.35s!important;animation-delay:0s!important;contain:strict}
+.card.glass,.card{contain:layout paint}
+#view{clip-path:none!important;opacity:0;transform:scale(.95);transition:opacity .25s,transform .25s,visibility .25s!important}#view.on{opacity:1;transform:none}
+.drop{transition-duration:.25s}
+#theme{position:absolute;right:300px;top:48px;height:52px;padding:0 18px;border-radius:26px}
+body.light{color:#1a1d33;background:radial-gradient(at 15% 0,#ffd9ec,#0000 55%),radial-gradient(at 100% 100%,#c5f1e6,#0000 55%),#f3f1ea}
+body.light .glass,body.light #sheet{background:#fffffff0;border-color:#0000001a}
+body.light .card.glass{background:#f3f1ea}
+body.light h1{background:linear-gradient(100deg,#2b2470,#0d8f86,#c23d86);-webkit-background-clip:text}
+body.light :is(#filters button,.head,#sheet label,#heart,#vbar button,#ind){background:#1a1d3312}
+body.light #filters button.on{background:#1a1d33;color:#fff}
+body.light #view,body.light #vid{background:#f3f1ea}
+@media(max-width:700px){#theme{right:20px;top:108px}}

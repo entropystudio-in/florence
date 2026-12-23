@@ -2,7 +2,7 @@ document.body.insertAdjacentHTML('afterbegin','<canvas id="bg"></canvas>');
 $('#view canvas').insertAdjacentHTML('afterend','<canvas id="glow" width="160" height="100"></canvas>');
 $('#home').insertAdjacentHTML('beforeend','<button id="aa" class="glass">Import font</button>');
 document.body.insertAdjacentHTML('beforeend','<div id="set" class="glass"><h2 id="fname">Interface font</h2><button class="clay" id="choose">Choose a .ttf or .otf file</button><button id="reset">Use the default font</button><button id="done">Done</button><input id="file" type="file" hidden></div>');
-const hr=new Date().getHours();$('#head p').textContent=(hr<5?'Late night.':hr<12?'Good morning.':hr<17?'Good afternoon.':'Good evening.')+' Stay a while. Version 2.8';
+const hr=new Date().getHours();$('#head p').textContent=(hr<5?'Late night.':hr<12?'Good morning.':hr<17?'Good afternoon.':'Good evening.')+' Stay a while. Version 3.1';
 /* custom font, kept in IndexedDB; animation glyphs stay monospace */
 const db=new Promise((ok,no)=>{const r=indexedDB.open('florence',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const store=async(m,f)=>f((await db).transaction('f',m).objectStore('f'));
@@ -23,4 +23,4 @@ document.addEventListener('visibilitychange',()=>{if(ac)document.hidden||!$('#so
 addEventListener('resize',()=>delete $('#bg').dataset.d);
 /* zen mode: controls fade out until the next touch */
 let idle=performance.now();addEventListener('pointerdown',()=>{idle=performance.now();$('#view').classList.remove('zen')},true);
-let k=0;(function amb(now){k++;if(cur){if(det==2&&now-idle>5000)$('#view').classList.add('zen');}else if(k>2&&!$('#bg').dataset.d){$('#bg').dataset.d=1;draw($('#bg'),'Smoke',18,pal,3)}requestAnimationFrame(amb)})(0);
+let k=0;(function amb(now){k++;if(cur){if(det==2&&now-idle>5000)$('#view').classList.add('zen');}requestAnimationFrame(amb)})(0);

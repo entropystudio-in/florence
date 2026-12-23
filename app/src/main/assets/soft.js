@@ -1,5 +1,5 @@
 /* a short, deliberate pause between touch and action; the ripple answers at once */
-addEventListener('click',e=>{const el=e.target.closest('button,.card,.sw');if(!el||!e.isTrusted||el.closest('#nav'))return;e.preventDefault();e.stopPropagation();setTimeout(()=>el.click(),60)},true);
+addEventListener('click',e=>{const el=e.target.closest('button,.card,.sw');if(!el||!e.isTrusted||el.closest('#nav'))return;e.preventDefault();e.stopPropagation();setTimeout(()=>el.click(),40)},true);
 function dropdown(title,kids){const h=document.createElement('button'),d=document.createElement('div'),b=document.createElement('div');h.className='head';h.textContent=title;d.className='drop';b.append(...kids);d.append(b);return[h,d]}
 const toggle=(h,d)=>{const open=!d.classList.contains('on');d.classList.toggle('on',open);h.classList.toggle('on',open);buzz();return open};
 const rows=ids=>ids.map(i=>$('#'+i).closest('label')),end=$('#sheet > .clay'),groups=[];
