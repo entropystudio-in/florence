@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+body{background:#070a1f;color:#eef0ff;font:15px system-ui,sans-serif;overflow:hidden;height:100vh}
+.blob{position:fixed;width:80vmax;height:80vmax;border-radius:50%;opacity:.4;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(30vw,25vh) scale(1.3)}}
+.glass{background:linear-gradient(135deg,#ffffff1f,#ffffff08);backdrop-filter:blur(18px) saturate(1.5);border:1px solid #ffffff26;box-shadow:inset 0 1px #ffffff40,0 12px 40px #0006}
+.page{position:fixed;inset:0;overflow-y:auto;padding:36px 18px 120px;transition:.45s cubic-bezier(.2,.9,.2,1)}
+.page.off{opacity:0;transform:translateX(40px) scale(.96);pointer-events:none}
+h1{font:200 52px system-ui;letter-spacing:.04em}p{opacity:.65;margin:4px 0 22px}
+#ptr{height:0;overflow:hidden;text-align:center;font-family:monospace;color:#7cf5e0;white-space:nowrap}
+#grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.card{position:relative;height:200px;border-radius:26px;overflow:hidden;animation:in .6s cubic-bezier(.2,1.4,.4,1) backwards;transition:transform .2s}
+.card:active{transform:scale(.95)}@keyframes in{from{opacity:0;transform:translateY(40px) scale(.9)}}
+.card canvas{width:100%;height:100%}.card b{position:absolute;left:10px;bottom:10px;padding:6px 12px;border-radius:14px;font-weight:500}
+.skel{background:linear-gradient(100deg,#fff1 30%,#fff3 50%,#fff1 70%) 0/300% 100%;animation:sh 1s linear infinite}@keyframes sh{from{background-position:100% 0}to{background-position:0 0}}
+#nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;padding:6px;border-radius:30px;z-index:3}
+#nav button{width:92px;height:44px;position:relative}#ind{position:absolute;left:6px;top:6px;width:92px;height:44px;border-radius:22px;background:#ffffff2b;transition:.5s cubic-bezier(.3,1.6,.5,1)}
+button{background:none;border:0;color:inherit;font:inherit}
+.clay{background:#8f86ff;color:#0b0b2a;border-radius:22px;padding:14px 20px;box-shadow:inset 4px 4px 9px #fff8,inset -4px -5px 10px #3b2ea080,0 10px 22px #0007;transition:.4s cubic-bezier(.3,1.7,.5,1)}.clay:active{transform:scale(.92)}
+#fab{position:fixed;right:18px;bottom:88px;width:56px;height:56px;padding:0;z-index:2;overflow:hidden;white-space:nowrap}#fab.wide{width:170px}
+#stack{position:relative;height:56vh;max-width:420px;margin:auto;touch-action:none}#stack .card{position:absolute;inset:0;height:auto;animation:none}
+.row{display:flex;gap:14px;justify-content:center;margin-top:28px}
+#view{position:fixed;inset:0;z-index:5;background:#05071a;clip-path:inset(50% 50% 50% 50% round 30px);visibility:hidden;transition:clip-path .55s cubic-bezier(.7,0,.2,1),visibility .55s}
+#view.on{visibility:visible;clip-path:inset(0 round 0)}#big{width:100%;height:100%;touch-action:none}
+#sheet{position:absolute;left:0;right:0;margin:auto;max-width:560px;top:0;height:100%;border-radius:32px 32px 0 0;padding:0 22px;transform:translateY(100%)}
+#grab{height:54px;touch-action:none}#grab:after{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#fff8;margin:auto;position:relative;top:12px}
+label{display:flex;justify-content:space-between;align-items:center;margin:16px 0}input[type=range]{width:60%;accent-color:#7cf5e0}
+.sw{width:58px;height:32px;border-radius:16px;background:#0008;box-shadow:inset 0 2px 6px #000a;position:relative;transition:.3s}
+.sw i{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:13px;background:#fff;transition:.45s cubic-bezier(.3,1.9,.5,1)}.sw:active i{width:34px}.sw.on{background:#35c9b0}.sw.on i{transform:translateX(26px)}.sw.on:active i{transform:translateX(18px)}
+.chip{width:42px;height:42px;border-radius:21px;border:2px solid #fff3}.chip.on{border-color:#fff;transform:scale(1.15)}
+</style><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="atmos.css"></head><body>
+<div class="blob" style="background:radial-gradient(#6b4dff,#0000 65%);left:-30vw;top:-30vh"></div>
+<div class="blob" style="background:radial-gradient(#00c2a8,#0000 65%);right:-40vw;bottom:-30vh;animation-delay:-7s"></div>
+<div class="blob" style="background:radial-gradient(#ff4fa3,#0000 65%);left:10vw;bottom:-50vh;animation-delay:-12s"></div>
+<main class="page" id="home"><div id="ptr"></div><header id="head"><h1>florence</h1><p>Pick something and stay a while.</p></header><div id="grid"></div></main>
+<main class="page off" id="deck"><h1>Deck</h1><p>Swipe right to keep, left to pass.</p><div id="stack"></div><div class="row"><button class="clay" onclick="fling(-1)">Pass</button><button class="clay" onclick="fling(1)">Keep</button></div></main>
+<main class="page off" id="liked"><h1>Liked</h1><p id="empty">Keep cards in the deck to fill this.</p><div id="grid2" style="display:grid;gap:16px;grid-template-columns:1fr 1fr"></div></main>
+<button id="fab" class="clay">✦</button>
+<nav id="nav" class="glass"><div id="ind"></div><button onclick="go(0)">Gallery</button><button onclick="go(1)">Deck</button><button onclick="go(2)">Liked</button></nav>
+<section id="view"><canvas id="big"></canvas><div id="sheet" class="glass"><div id="grab"></div><h2 id="name"></h2>
+<label>Speed<input id="speed" type="range" min="0.1" max="2.5" step="0.1" value="1"></label>
+<label>Character size<input id="size" type="range" min="9" max="24" value="13"></label>
+<label>Colours<span id="chips" style="display:flex;gap:10px"></span></label>
+<label>Trails<span class="sw" id="trail"><i></i></span></label>
+<label>Touch ripples<span class="sw on" id="ripple"><i></i></span></label>
+<label>Drift to the next scene<span class="sw" id="auto"><i></i></span></label>
+<button class="clay" onclick="back()">Close scene</button></div></section>
+<script src="app.js"></script><script src="ui.js"></script><script src="atmos.js"></script></body></html>
