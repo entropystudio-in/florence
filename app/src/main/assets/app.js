@@ -40,14 +40,14 @@ for(let j=0;j<24;j++){x.fillStyle=`hsl(${P[p][0]+(P[p][1]-P[p][0])*j/23},100%,${
 const load=(k,d)=>{try{return JSON.parse(localStorage[k])}catch(e){return d}};
 let liked=load('liked',[]),pal=load('pal',0),seed=0,T=0,cur=null,drops=[];
 const on=id=>$('#'+id).classList.contains('on'),buzz=()=>navigator.vibrate&&navigator.vibrate(8);
-function draw(cv,name,cell,p,t,live){const d=min(devicePixelRatio,2),w=cv.clientWidth,hh=cv.clientHeight;if(!w)return;
+function draw(cv,name,cell,p,t,live){if(!cv)return;const d=live?min(devicePixelRatio,1.25):1,w=cv.clientWidth,hh=cv.clientHeight;if(!w)return;
 if(cv.width!=floor(w*d)||cv.height!=floor(hh*d)){cv.width=w*d;cv.height=hh*d}
 const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.fillStyle=live&&on('trail')?'rgba(5,7,26,.18)':'#05071a';x.fillRect(0,0,w,hh);
-cell=max(cell,Math.sqrt(w*hh/6000));const a=atlas(p),f=S[name];A=w/hh;
+cell=max(cell,Math.sqrt(w*hh/(live?3200:800)));const a=atlas(p),f=S[name];A=w/hh;
 for(let py=0;py<hh;py+=cell)for(let px=0;px<w;px+=cell){let u=px/hh,v=py/hh;
 if(live)for(const r of drops){const dx=u-r.x,dy=v-r.y,q=hypot(dx,dy)+.001,age=T-r.t,k=sin((q-age*.5)*50)*exp(-abs(q-age*.5)*18-age*1.5)*.06;u+=dx/q*k;v+=dy/q*k}
 const val=max(0,min(1,f(u,v,t+seed))),g=floor(val*(G.length-1));if(g>0){const k=floor(abs(fr((C+t*.03)*.5)*2-1)*23)*32,z=cell*(.8+val*val),ox=px+cell*.62-z/2+(tx+sin(t*.4)*.5)*val*cell*3,oy=py+cell*.62-z/2+(ty+cos(t*.3)*.3-.6)*val*cell*2;
-if(live&&val>.55){x.globalAlpha=.22;x.drawImage(a,g*32,k,32,32,px,py+cell*.7,z,z)}x.globalAlpha=.45+val*.55;x.drawImage(a,g*32,k,32,32,ox,oy,z,z);x.globalAlpha=1}}}
+x.globalAlpha=.45+val*.55;x.drawImage(a,g*32,k,32,32,ox,oy,z,z);x.globalAlpha=1}}}
 function card(n){const e=document.createElement('div');e.className='card glass';e.dataset.n=n;e.innerHTML=`<canvas></canvas><b class="glass">${n}</b>`;return e}
 function fill(el,list){el.innerHTML='';list.forEach((n,i)=>{const c=card(n);c.style.animationDelay=i*70+'ms';c.onclick=()=>open(n,c);el.append(c)})}
 function open(n,from){cur=n;buzz();$('#name').textContent=n;const v=$('#view');if(from){const r=from.getBoundingClientRect();v.style.transition='none';v.style.clipPath=`inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round 26px)`;v.offsetWidth;v.style.transition=v.style.clipPath=''}v.classList.add('on');snap(2)}
@@ -84,7 +84,7 @@ function loop(now){const dt=min(.05,(now-last)/1000);last=now;T+=dt;n++;
 if(cur){draw(big,cur,+$('#size').value,pal,T*$('#speed').value,true);
 since=on('auto')?since+dt:0;if(since>30){since=0;cur=names[(names.indexOf(cur)+1)%names.length];$('#name').textContent=cur}
 if(!drag){vy+=((stops()[det]-sy)*110-vy*19)*dt;sy+=vy*dt}sh.style.transform=`translateY(${sy}px)`}
-else document.querySelectorAll('.page:not(.off) .card').forEach((c,i)=>{if((i+n)%3)return;const r=c.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)draw(c.firstChild,c.dataset.n,9,pal,T)});
+else{let q=0;document.querySelectorAll('.page:not(.off) .card:not(.skel)').forEach(c=>{const cv=c.firstChild,key=pal+'_'+cv.clientWidth+'_'+seed;if(q>1||!cv.clientWidth||cv.dataset.k==key)return;q++;cv.dataset.k=key;draw(cv,c.dataset.n,9,pal,3.5)})};
 requestAnimationFrame(loop)}
 $('#grid').innerHTML='<div class="card skel"></div>'.repeat(6);
 setTimeout(()=>fill($('#grid'),names),900);deal();requestAnimationFrame(loop);

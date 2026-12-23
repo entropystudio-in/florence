@@ -1,8 +1,8 @@
 document.body.insertAdjacentHTML('afterbegin','<canvas id="bg"></canvas>');
 $('#view canvas').insertAdjacentHTML('afterend','<canvas id="glow" width="160" height="100"></canvas>');
-$('#home').insertAdjacentHTML('beforeend','<button id="aa" class="glass">Aa</button>');
+$('#home').insertAdjacentHTML('beforeend','<button id="aa" class="glass">Import font</button>');
 document.body.insertAdjacentHTML('beforeend','<div id="set" class="glass"><h2 id="fname">Interface font</h2><button class="clay" id="choose">Choose a .ttf or .otf file</button><button id="reset">Use the default font</button><button id="done">Done</button><input id="file" type="file" hidden></div>');
-const h=new Date().getHours();$('#head p').textContent=(h<5?'Late night.':h<12?'Good morning.':h<17?'Good afternoon.':'Good evening.')+' Stay a while.';
+const hr=new Date().getHours();$('#head p').textContent=(hr<5?'Late night.':hr<12?'Good morning.':hr<17?'Good afternoon.':'Good evening.')+' Stay a while. Version 2.2';
 /* custom font, kept in IndexedDB; animation glyphs stay monospace */
 const db=new Promise((ok,no)=>{const r=indexedDB.open('florence',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=no});
 const store=async(m,f)=>f((await db).transaction('f',m).objectStore('f'));
@@ -20,6 +20,7 @@ const n=ac.createBufferSource();n.buffer=b;n.loop=true;const lp=ac.createBiquadF
 for(const hz of [110,164.8,220.6]){const o=ac.createOscillator(),q=ac.createGain();o.frequency.value=hz;q.gain.value=.018;o.connect(q).connect(ac.destination);o.start()}}
 s.classList.contains('on')?ac.resume():ac.suspend()};
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden||!$('#sound').classList.contains('on')?ac.suspend():ac.resume()});
+addEventListener('resize',()=>delete $('#bg').dataset.d);
 /* zen mode: controls fade out until the next touch */
 let idle=performance.now();addEventListener('pointerdown',()=>{idle=performance.now();$('#view').classList.remove('zen')},true);
-let k=0;(function amb(now){k++;if(cur){if(det==2&&now-idle>5000)$('#view').classList.add('zen');if(k%2==0){const g=$('#glow').getContext('2d');g.clearRect(0,0,160,100);g.drawImage(big,0,0,160,100)}}else if(k%4==0)draw($('#bg'),'Smoke',18,pal,T*.5);requestAnimationFrame(amb)})(0);
+let k=0;(function amb(now){k++;if(cur){if(det==2&&now-idle>5000)$('#view').classList.add('zen');}else if(k>2&&!$('#bg').dataset.d){$('#bg').dataset.d=1;draw($('#bg'),'Smoke',18,pal,3)}requestAnimationFrame(amb)})(0);

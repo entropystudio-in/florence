@@ -8,6 +8,8 @@ const drop=()=>{held=false;lt=0;ly=null};home.addEventListener('touchend',drop);
 const W=innerWidth,d=ld,w=max(30,150-d*.6),p=$('#liq path'),c=$('#liq circle'),show=abs(d)>1&&!tab&&!cur;
 p.setAttribute('d',show?`M0 0H${W}C${lx+w*2} 0 ${lx+w*.6} ${d*.15} ${lx+w*.25} ${d*.7}C${lx+w*.1} ${d*1.08} ${lx-w*.1} ${d*1.08} ${lx-w*.25} ${d*.7}C${lx-w*.6} ${d*.15} ${lx-w*2} 0 0 0Z`:'');
 c.setAttribute('cx',lx);c.setAttribute('cy',d*(d>85?1.25:.9));c.setAttribute('r',show?max(0,min(16,d/6)):0);requestAnimationFrame(goo)})(0);
+/* the tab highlight stretches like a drop while it travels */
+const go1=go;go=i=>{if(i!=tab)$('#ind').animate([{scale:'1 1'},{scale:'1.45 .84',offset:.4},{scale:'.94 1.04',offset:.75},{scale:'1 1'}],{duration:520,easing:'ease-in-out'});go1(i)};
 /* morphing button: circle, squash, pill, loader, then it opens into the scene */
 let morphing=false;const wait=a=>a.finished;
 fab.onclick=async()=>{if(morphing)return;morphing=true;buzz();const o={fill:'forwards',easing:'cubic-bezier(.3,1.5,.5,1)'};

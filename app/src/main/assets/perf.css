@@ -1,0 +1,11 @@
+*{backdrop-filter:none!important}
+.glass{background:linear-gradient(135deg,#2c3066e6,#12163ae6)}.card.glass{background:#0a0e28}
+.blob,h1,body:after{animation:none!important}
+#glow{display:none}#liq{filter:none}#bg{mix-blend-mode:normal;opacity:.22}
+.page{transition:opacity .22s ease-out,transform .22s ease-out!important}
+.page.off,.page.off.left{filter:none;transform:translateX(24px)}.page.off.left{transform:translateX(-24px)}
+#ind{transition:transform .22s cubic-bezier(.2,.8,.2,1)!important}
+#view{transition-duration:.45s!important}
+#aa{width:auto;padding:0 18px;font-size:15px}
+#nav button{outline:0;border-radius:22px;background:none;overflow:visible}#nav button:focus{outline:0}
+#ind{transition:transform .52s cubic-bezier(.45,0,.2,1)!important}

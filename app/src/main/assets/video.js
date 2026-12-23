@@ -6,9 +6,9 @@ let own=true,cube;
 function cubeAtlas(){if(cube)return cube;const c=document.createElement('canvas');c.width=24*G.length;c.height=24*125;const x=c.getContext('2d');x.font='bold 22px monospace';x.textAlign='center';x.textBaseline='middle';
 for(let j=0;j<125;j++){x.fillStyle=`rgb(${[j/25|0,(j/5|0)%5,j%5].map(n=>55+n*50)})`;for(let i=0;i<G.length;i++)x.fillText(G[i],i*24+12,j*24+12)}return cube=c}
 function frame(){if(!$('#vid').classList.contains('on'))return;requestAnimationFrame(frame);if(V.readyState<2)return;
-const cv=$('#vc'),d=min(devicePixelRatio,2),w=cv.clientWidth,hh=cv.clientHeight;if(cv.width!=floor(w*d)||cv.height!=floor(hh*d)){cv.width=w*d;cv.height=hh*d}
+const cv=$('#vc'),d=min(devicePixelRatio,1.25),w=cv.clientWidth,hh=cv.clientHeight;if(cv.width!=floor(w*d)||cv.height!=floor(hh*d)){cv.width=w*d;cv.height=hh*d}
 const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.fillStyle='#05071a';x.fillRect(0,0,w,hh);
-const s=min(w/V.videoWidth,hh/V.videoHeight),fw=V.videoWidth*s,fh=V.videoHeight*s,cell=max(+$('#vsize').value,Math.sqrt(fw*fh/9000)),cols=max(1,floor(fw/cell)),rows=max(1,floor(fh/cell));
+const s=min(w/V.videoWidth,hh/V.videoHeight),fw=V.videoWidth*s,fh=V.videoHeight*s,cell=max(+$('#vsize').value,Math.sqrt(fw*fh/4000)),cols=max(1,floor(fw/cell)),rows=max(1,floor(fh/cell));
 if(small.width!=cols||small.height!=rows){small.width=cols;small.height=rows}sc.drawImage(V,0,0,cols,rows);
 const px=sc.getImageData(0,0,cols,rows).data,a=own?cubeAtlas():atlas(pal),ox=(w-cols*cell)/2,oy=(hh-rows*cell)/2;
 for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=(j*cols+i)*4,r=px[k],g=px[k+1],b=px[k+2],l=(r*.3+g*.59+b*.11)/255,n=floor(min(1,l*1.15)*(G.length-1));if(!n)continue;
